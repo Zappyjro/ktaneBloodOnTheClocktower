@@ -289,7 +289,9 @@ public static class ClocktowerSolver
         else if (drunk && !poisoner)
         {
             var failedCharacters = 0;
-            var undertakerConf = new List<int>();
+			var undertakerConf = new List<int>();
+			var failedVirginNommer = -1;
+			var failed = new List<int>();
 
             for (int i = 0; i < world.Count; i++)
             {
@@ -307,7 +309,16 @@ public static class ClocktowerSolver
                     if (characterFails[i][j])
                     {
                         failedCharacters++;
-                        drunkID = world[i].CharacterId;
+						drunkID = world[i].CharacterId;
+
+						if (drunkID == "virgin")
+						{
+							failedVirginNommer = (world[i] as Virgin).playerNommed;
+						}
+						else
+						{
+							failed.Add(i);
+						}
                         
                         if (ftInfo == null)
                         {
@@ -448,6 +459,10 @@ public static class ClocktowerSolver
 			else if (failedCharacters == 1 && ftInfo != null) 
 			{
 				return false;
+			}
+			else if (failedCharacters == 2 && failed.Count == 1 && failed.FirstOrDefault() == failedVirginNommer)
+			{
+				// Continue, drunk nominated virgin.
 			}
             else if (failedCharacters > 1)
             {

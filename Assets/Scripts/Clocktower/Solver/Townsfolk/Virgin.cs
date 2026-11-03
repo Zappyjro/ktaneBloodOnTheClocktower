@@ -6,7 +6,7 @@ namespace ClocktowerSolverTB.Townsfolk
     public class Virgin : Character
     {
         private readonly int dayNommed;
-        private readonly int playerNommed;
+        public readonly int playerNommed;
 
         public Virgin(int dayNommed = -1, int playerNommed = -1, int deathDay = -1, int deathNight = -1, DeathMethod deathMethod = DeathMethod.Alive, bool isYou = false)
             : base("virgin", deathDay, deathNight, deathMethod, isYou)
