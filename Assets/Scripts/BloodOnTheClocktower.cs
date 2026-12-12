@@ -55,19 +55,30 @@ public class BloodOnTheClocktower : MonoBehaviour {
 			"Charlie",
 			"Dan",
 			"David",
+			"Dom",
 			"Ed",
+			"Eden",
 			"Emily",
+			"Idan",
 			"Isha",
+			"Kacper",
 			"Kieran",
+			"Lara",
+			"Lewis",
 			"Matt",
 			"Michael",
 			"Millie",
 			"Oliver",
 			"Olivia",
+			"Omar",
+			"Reuben",
+			"Rhys",
 			"Robert",
 			"Ryan",
+			"Sam",
 			"Sohan",
 			"Tabby",
+			"Toby",
 			"Zachary"
 		};
 
@@ -433,18 +444,22 @@ public class BloodOnTheClocktower : MonoBehaviour {
 					}
 				}
 				return ftInfo;
-			case 6: // Undertaker
-				string undertakerInfo = "";
-				foreach (var undertakerNight in generatedGame.Characters[playerNumber].UndertakerInfo) {
-					var info = undertakerNight;
-					if (undertakerNight == "") {
-						info = "N/A";
-					}
+		case 6: // Undertaker
+			string undertakerInfo = "";
+			foreach (var undertakerNight in generatedGame.Characters[playerNumber].UndertakerInfo) {
+				var info = undertakerNight;
+				if (undertakerNight == "") {
+					info = "N/A";
+				}
 					undertakerInfo = undertakerInfo + FormatCharacterName (info) + ", ";
 				}
 				if (undertakerInfo != "") {
 					undertakerInfo = undertakerInfo.Substring (0, undertakerInfo.Length - 2);
-				}
+				} 
+				else 
+				{
+					undertakerInfo = "N/A";
+				}	
 				return undertakerInfo;
 			case 7: // Monk
 				string monkInfo = "";

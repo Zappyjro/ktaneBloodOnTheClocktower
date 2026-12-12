@@ -584,7 +584,7 @@ public static class ClocktowerGenerator
                 var undertakerInfo = new List<string>();
                 if (character.DeathNight != -1)
                 {
-                    undertakerInfoNeeded = character.DeathNight;
+                    undertakerInfoNeeded = character.DeathNight-1;
                 }
                 if (undertakerInfoNeeded == -1)
                 {
