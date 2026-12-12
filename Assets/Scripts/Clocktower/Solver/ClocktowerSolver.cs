@@ -182,19 +182,19 @@ public static class ClocktowerSolver
         var ravenCanBePoisoned = false;
         var drunkID = "";
 
-        var drunk = false;
-        for (int i = 0; i < world.Count; i++)
-        {
-            if (world[i].CharacterId == "drunk")
-            {
-                drunk = true;
-            }
-        }
+        var drunkNeeded = false;
 
-        if (!drunk)
+        if (!drunkNeeded)
         {
-            drunk = GetExpectedOutsiderCount(world) != CountOutsiders(world) && ftInfo == null;
-        }
+            drunkNeeded = GetExpectedOutsiderCount(world) != CountOutsiders(world) && ftInfo == null;
+		}
+		for (int i = 0; i < world.Count; i++)
+		{
+			if (world[i].CharacterId == "drunk")
+			{
+				drunkNeeded = false;
+			}
+		}
 
         var characterFails = new List<List<bool>>();
         foreach (Character character in world)
@@ -270,7 +270,7 @@ public static class ClocktowerSolver
             }
         }
 
-        if (!drunk && !poisoner)
+        if (!drunkNeeded && !poisoner)
         {
             if ((librarianSawDrunk && world[libInfo1].CharacterId != "spy" && world[libInfo2].CharacterId != "spy") || 
                 undertakerSawDrunk ||
@@ -286,7 +286,7 @@ public static class ClocktowerSolver
                 return false;
             }
         }
-        else if (drunk && !poisoner)
+        else if (drunkNeeded && !poisoner)
         {
             var failedCharacters = 0;
 			var undertakerConf = new List<int>();
@@ -470,7 +470,7 @@ public static class ClocktowerSolver
                 return false;
             }
         }
-        else if (!drunk && poisoner)
+        else if (!drunkNeeded && poisoner)
         {
             if (librarianSawDrunk && world[libInfo1].CharacterId != "spy" && world[libInfo2].CharacterId != "spy")
             {
